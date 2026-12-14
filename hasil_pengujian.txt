@@ -1,0 +1,54 @@
+=== LINGKUNGAN ===
+PHP 8.5.13 | OpenSSL 3.5.9 29 Sep 2026 | Windows NT AMD64
+Panjang teks (byte): 10, 14, 35, 47, 91
+Skala iterasi: 1
+
+=== A. FUNGSIONAL: 5 TEKS, 5 BATCH ===
+Teks 1: identik
+Teks 2: identik
+Teks 3: identik
+Teks 4: identik
+Teks 5: identik
+Batch 1: 100000 dari 100000 siklus berhasil
+Batch 2: 100000 dari 100000 siklus berhasil
+Batch 3: 100000 dari 100000 siklus berhasil
+Batch 4: 100000 dari 100000 siklus berhasil
+Batch 5: 100000 dari 100000 siklus berhasil
+
+=== B. SATU BIT CIPHERTEXT DIUBAH (5 TEKS) ===
+Teks 1: ditolak (false)
+Teks 2: ditolak (false)
+Teks 3: ditolak (false)
+Teks 4: ditolak (false)
+Teks 5: ditolak (false)
+
+=== C. SKENARIO MANIPULASI (TEKS 91 BYTE, AAD) ===
+Kontrol                  : berhasil didekripsi
+1 bit ciphertext         : ditolak
+1 bit tag                : ditolak
+1 bit nonce              : ditolak
+AAD diubah               : ditolak
+Kunci salah              : ditolak
+Ciphertext dipotong 1 B  : ditolak
+Tag 15 byte, tanpa cek panjang : berhasil didekripsi
+Tag 15 byte, dengan cek panjang: ditolak
+Tag 8 byte, tanpa cek panjang : berhasil didekripsi
+Tag 8 byte, dengan cek panjang: ditolak
+Tag 4 byte, tanpa cek panjang : berhasil didekripsi
+Tag 4 byte, dengan cek panjang: ditolak
+
+=== D. NONCE DIPAKAI ULANG ===
+XOR ciphertext == XOR teks asli: ya (bocor)
+
+=== E. INDIKATOR KERAHASIAAN ===
+Proporsi bit berbeda        : 0.4997 - 0.5002 (acuan 0,5)
+Proporsi byte sama (posisi) : 0.0038 - 0.0041 (acuan 0,0039)
+Potongan teks asli 4 byte   : 0 dari 50000 enkripsi
+Dekripsi kunci salah sukses : 0 dari 50000
+Ciphertext unik             : 100000 dari 100000
+Entropi 1 MB (asli -> cipher): 3.8569 -> 7.9998 bit/byte
+Chi-kuadrat (asli -> cipher): 21869436 -> 236.3 (df=255, p~0.794, aproksimasi)
+1 bit kunci   -> bagian bit ciphertext berubah: 0.5007
+1 bit teks    -> bit ciphertext berubah: 1.00 ; bagian bit tag berubah: 0.5008
+
+Selesai.
